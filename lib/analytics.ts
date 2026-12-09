@@ -1,4 +1,11 @@
-export type AnalyticsEvent = 
+// Google Tag Manager container (the site's Google tag) and GA4 measurement ID.
+// Override per environment with NEXT_PUBLIC_GTM_ID / NEXT_PUBLIC_GA_ID.
+export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-5ZXJBZWL";
+export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-EW038SY2B8";
+// Microsoft Clarity project ID. Override with NEXT_PUBLIC_CLARITY_ID.
+export const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID || "zqb2mzc44r";
+
+export type AnalyticsEvent =
   | "phone_click"
   | "directions_click"
   | "appointment_click"

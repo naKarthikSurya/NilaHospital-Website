@@ -1,18 +1,18 @@
 "use client";
 
-import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, Suspense } from "react";
+import { GA_ID, GTM_ID } from "@/lib/analytics";
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-EW038SY2B8";
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-TMQPK7QL";
-
-function GoogleAnalyticsInner() {
+// The Google tag (GTM container) and GA4 loader/config live in app/layout.tsx <head>.
+// This component sends GA4 page_view events on first load and on every
+// client-side route change, and renders the GTM <noscript> fallback.
+function PageViewTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    if (!GA_ID && !GTM_ID) return;
+    if (!GA_ID) return;
     const url = pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : "");
     // Give Next.js a short delay to update document.title for client-side route transitions
     const timer = setTimeout(() => {
@@ -30,29 +30,8 @@ function GoogleAnalyticsInner() {
 }
 
 export default function GoogleAnalytics() {
-  if (!GA_ID && !GTM_ID) return null;
-
   return (
     <>
-      {GA_ID && (
-        <Script
-          strategy="afterInteractive"
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-        />
-      )}
-      <Script
-        id="gtag-init"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            window.gtag = gtag;
-            gtag('js', new Date());
-            ${GA_ID ? `gtag('config', '${GA_ID}', { send_page_view: false });` : ""}
-          `,
-        }}
-      />
       {GTM_ID && (
         <noscript>
           <iframe
@@ -64,7 +43,7 @@ export default function GoogleAnalytics() {
         </noscript>
       )}
       <Suspense fallback={null}>
-        <GoogleAnalyticsInner />
+        <PageViewTracker />
       </Suspense>
     </>
   );
