@@ -32,7 +32,7 @@ Located in Namakkal, Nila Hospital is a premier destination for specialized wome
 - **Styling**: [Tailwind CSS v3.4](https://tailwindcss.com/)
 - **UI Components**: [shadcn/ui](https://ui.shadcn.com/) based on Radix UI
 - **Icons**: [Lucide React](https://lucide.dev/)
-- **Analytics**: Integrated Google Analytics (gtag)
+- **Analytics**: Google tag via Google Tag Manager (`GTM-5ZXJBZWL`) + Google Analytics 4 (`G-EW038SY2B8`), configured in `app/layout.tsx` and `components/GoogleAnalytics.tsx`. Microsoft Clarity (`zqb2mzc44r`) for session recordings/heatmaps. Override with `NEXT_PUBLIC_GTM_ID` / `NEXT_PUBLIC_GA_ID` / `NEXT_PUBLIC_CLARITY_ID`.
 
 ## 🎨 Design System
 

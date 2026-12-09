@@ -7,6 +7,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import MobileBottomBar from '@/components/MobileBottomBar';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
+import { CLARITY_ID, GA_ID, GTM_ID } from '@/lib/analytics';
 import { Toaster } from '@/components/ui/sonner';
 
 import './globals.css';
@@ -90,19 +91,29 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Google tag (Google Tag Manager container) */}
         <script
           async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-TMQPK7QL"
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
         />
         <script
           dangerouslySetInnerHTML={{
             __html: `
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
   gtag('js', new Date());
+  ${GA_ID ? `gtag('config', '${GA_ID}', { send_page_view: false });` : ''}
 `,
           }}
         />
+        {/* Google Analytics 4 (page views are sent by <GoogleAnalytics />, including client-side route changes) */}
+        {GA_ID && (
+          <script
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+          />
+        )}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -124,6 +135,21 @@ export default function RootLayout({
 `,
           }}
         />
+        {/* Microsoft Clarity */}
+        {CLARITY_ID && (
+          <script
+            type="text/javascript"
+            dangerouslySetInnerHTML={{
+              __html: `
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "${CLARITY_ID}");
+`,
+            }}
+          />
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(defaultSchema) }}
